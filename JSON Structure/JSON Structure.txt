@@ -1,0 +1,45 @@
+message [                          ← Array #1 (Main array)
+ └── [0]
+      ├── tallycode
+      ├── tallyname
+      ├── requesttype
+      └── Receiptslist [            ← Array #2
+           └── [0]
+                ├── invoicenumber
+                ├── narration
+                ├── vchtype
+                ├── ...
+                ├── vchproductlist [          ← Array #3
+                │    └── [0] product, qty, rate, etc.
+                │
+                └── vchledgerlist [           ← Array #4
+                     ├── [0] (CR Ledger)
+                     │     ├── ReferenceMethod [           ← Array #5
+                     │     │    ├── [0] Agst Ref
+                     │     │    └── [1] On Account
+                     │     │
+                     │     ├── vchAccproductlist [         ← Array #6
+                     │     │    └── [0] Accproduct etc.
+                     │     │
+                     │     ├── AccCATEGORYALLOCATIONS [    ← Array #7
+                     │     │    └── [0]
+                     │     │         └── AccCostcentre [   ← Array #8
+                     │     │              └── [0] Nameofcostcentre, amount
+                     │     │
+                     │     └── BankAllocation [            ← Array #9
+                     │          └── [0] Transactiontype, amount, etc.
+                     │
+                     └── [1] (DR Ledger)
+                           ├── ReferenceMethod [           ← Array #10
+                           │    └── [0]
+                           │
+                           ├── vchAccproductlist [         ← Array #11
+                           │    └── [0]
+                           │
+                           ├── AccCATEGORYALLOCATIONS [    ← Array #12
+                           │    └── [0]
+                           │         └── AccCostcentre [   ← Array #13
+                           │              └── [0]
+                           │
+                           └── BankAllocation [            ← Array #14
+                                └── [0]

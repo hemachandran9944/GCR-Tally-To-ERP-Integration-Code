@@ -1,0 +1,121 @@
+[Function:UpdateStatus]
+
+Parameter:Download_TRANS_invoicenumber:String
+Parameter:Download_TRANS_invoicedate:String
+
+200:Walk Collection:UpdateCollection_Main
+300:End Walk
+
+[System: Formulae]
+	
+	VIMTRANSDownloadURLStatus	: $VIMTRANSDownloadURLStatus:Company:##SVCurrentCompany
+
+[Collection:UpdateCollection_Main]
+
+Data Source:HTTP JSON : @@VIMTRANSDownloadURLStatus
+
+RemoteRequest:UpdateApi_HTTPRequestResponseData : UTF8
+SQLObject:"WebpostingResults:1"
+Client Only:Yes
+
+[Report:UpdateApi_HTTPRequestResponseData]
+
+Forms:UpdateApi_HTTPRequestResponseData
+
+[Form:UpdateApi_HTTPRequestResponseData]
+
+Top Parts:UpdateApi_HTTPRequestResponseData
+JSONTag:""
+
+[Part:UpdateApi_HTTPRequestResponseData]
+
+Top Lines:UpdateApi_HTTPRequestData_distributor_code
+Scrolled:Vertical
+
+[Line:UpdateApi_HTTPRequestData_distributor_code]
+
+Left Fields:UpdateApi_ClientType,UpdateApi__APIClientName,UpdateApi_InvoiceType,+
+			UpdateApi_InvoiceValue;,UpdateApi_APISessionID
+Explode:UpdateApi_Status
+
+[Field:UpdateApi_ClientType]
+	
+Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientName]
+
+Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceType]
+
+Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValue]
+
+Set As 				:  "Sales Status"
+				
+	JSONTag				: 	"requesttype"
+
+
+[Part:UpdateApi_Status]
+
+Top Lines:APIRESULT_STATUSLine
+Repeat:APIRESULT_STATUSLine:ReadVoucherUpdateFile1
+Scrolled:Vertical
+
+[Collection:ReadVoucherUpdateFileMain]
+	
+Data Source:Variable : CommonVariableUpdate
+
+[Collection:ReadVoucherUpdateFile1]
+
+ Source Collection	: ReadVoucherUpdateFileMain
+
+
+By		:	VRNO				:$VRNo
+Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+Compute	:	INVOICETYPES		:$INVOICETYPES
+Compute	:	VRDATE				:$VRDATE
+Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+
+
+Sort:@@InvoiceNumberIncr : $VRNO2,$INVOICETYPES2
+
+
+[Line:APIRESULT_STATUSLine]
+
+Left Fields:APIRESULT_STATUS,APIRESULT_Msg,S_INVOICETYPES2New,VRDATE,VRNOField
+JSONTag:"STATUSREPORTS"
+
+[Field:APIRESULT_STATUS]
+
+Set As:$APIRESULT_STATUS
+JSONTag:"APIRESULT_STATUS"
+
+[Field:APIRESULT_Msg]
+
+Set As:$APIRESULT_Msg
+JSONTag:"APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2New]
+
+Set As:$INVOICETYPES
+JSONTag:"INVOICETYPES"
+
+[Field:VRDATE]
+
+Set as:$VRDATE
+JSONTag:"VRDATE"
+
+[Field:VRNOField]
+
+Set as:$VRNo
+JSONTag:"VRNO"
+
+

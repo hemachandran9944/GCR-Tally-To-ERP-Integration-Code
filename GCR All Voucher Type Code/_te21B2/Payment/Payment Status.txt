@@ -1,0 +1,123 @@
+[Function:UpdateStatusPay]
+
+Parameter:Download_TRANS_invoicenumber:String
+Parameter:Download_TRANS_invoicedate:String
+
+200	: Walk Collection:UpdateCollection_MainPay
+
+300	: End Walk
+
+[System: Formulae]
+	
+	VIMTRANSDownloadPaymeURLStatus	: $VIMTRANSDownloadPaymeURLStatus:Company:##SVCurrentCompany
+
+[Collection:UpdateCollection_MainPay]
+
+	Data Source		: HTTP JSON	: @@VIMTRANSDownloadPaymeURLStatus
+	RemoteRequest	: UpdateApi_HTTPRequestResponseDataPay : UTF8
+	SQLObject		: "WebpostingResults:1"
+	Client Only		: Yes
+
+[Report:UpdateApi_HTTPRequestResponseDataPay]
+
+	Forms			: UpdateApi_HTTPRequestResponseDataPay
+
+[Form:UpdateApi_HTTPRequestResponseDataPay]
+
+	Top Parts		: UpdateApi_HTTPRequestResponseDataPay
+	JSONTag			: ""
+
+[Part:UpdateApi_HTTPRequestResponseDataPay]
+
+	Top Lines		: UpdateApi_HTTPRequestData_distributor_codePay
+	Scrolled		: Vertical
+
+[Line:UpdateApi_HTTPRequestData_distributor_codePay]
+
+	Left Fields		: UpdateApi_ClientTypePay,UpdateApi__APIClientNamePay,UpdateApi_InvoiceTypePay,+
+						UpdateApi_InvoiceValuePay
+	Explode			: UpdateApi_StatusPay
+
+
+[Field:UpdateApi_ClientTypePay]
+	
+	Set As			: $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag			: "tallycode"
+
+[Field:UpdateApi__APIClientNamePay]
+
+	Set As 			: $Name:Company:##SVCurrentCompany
+				
+	JSONTag			: "tallyname"
+
+[Field:UpdateApi_InvoiceTypePay]
+
+	Set As			: $$LicenseInfo:SerialNumber
+				
+	JSONTag			: "tallyserialno"
+
+[Field:UpdateApi_InvoiceValuePay]
+
+	Set As			: "Payment Status"
+				
+	JSONTag			: "requesttype"
+
+
+[Part:UpdateApi_StatusPay]
+
+	Top Lines		: APIRESULT_STATUSLinePay
+	Repeat			: APIRESULT_STATUSLinePay:ReadVoucherUpdateFile1Pay
+	Scrolled		: Vertical
+
+[Collection:ReadVoucherUpdateFileMainPay]
+	
+	Data Source		: Variable : CommonVariableUpdatePay
+
+[Collection:ReadVoucherUpdateFile1Pay]
+
+	Source Collection	: ReadVoucherUpdateFileMainPay
+
+	By		:	VRNO				: $VRNo
+	Compute	: 	APIRESULT_Msg		: $APIRESULT_Msg
+	Compute	:	INVOICETYPES		: $INVOICETYPES
+	Compute	:	VRDATE				: $VRDATE
+	Compute	:	APIRESULT_STATUS	: $APIRESULT_STATUS	
+
+
+	Sort	: @@InvoiceNumberIncr	: $VRNO2,$INVOICETYPES2
+
+
+[Line:APIRESULT_STATUSLinePay]
+
+	Left Fields	: APIRESULT_STATUSPay,APIRESULT_MsgPay,S_INVOICETYPES2NewPay,VRDATEPay,VRNOFieldPay
+	JSONTag		: "STATUSREPORTS"
+
+
+
+[Field:APIRESULT_STATUSPay]
+
+	Set As		: $APIRESULT_STATUS
+	JSONTag		: "APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgPay]
+
+	Set As		: $APIRESULT_Msg
+	JSONTag		: "APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewPay]
+
+	Set As		: $INVOICETYPES
+	JSONTag     : "INVOICETYPES"
+
+[Field:VRDATEPay]
+
+	Set as		: $VRDATE
+	JSONTag		: "VRDATE"
+
+[Field:VRNOFieldPay]
+
+	Set as		: $VRNO
+	JSONTag		: "VRNO"
+
+

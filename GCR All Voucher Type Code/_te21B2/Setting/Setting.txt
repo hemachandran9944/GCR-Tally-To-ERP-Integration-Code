@@ -1,0 +1,488 @@
+
+[System: Formulae]
+
+	VIMEnableintegration		:	$VIMEnableintegration:Company:##SVCurrentCompany
+
+
+
+	[#Part: CMP TallyShopFeaturesTitle]
+
+	Add: Line: VIMIntergrationTitle,VIMEnableintegration;VIMIntergrationCMP
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Fennner Centroid Intergration ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+	Lines			:	VIMIntergrationTitle,VIMEnableintegration
+	Scroll			:	Vertical
+	
+[Line: VIMIntergrationTitle]
+
+	Right Field		: 	Form SubTitle
+	Local			: 	Field	: Form SubTitle	: Info 	: $$LocaleString:"Integration Details"
+	Space Top 		: 	0.25
+	Space Bottom	: 	0.5
+		
+[Line:VIMEnableintegration]
+	
+	Field			: 	Medium Prompt,VIMEnableintegration
+	Local       	: 	Field : Medium Prompt : Set as    : $$LocaleString:"Enable Integration ?"
+	Local      	 	: 	Field : Medium Prompt : Color	  : Royal Blue
+	Local 			: 	Field : Default 	  : Style     : Normal Bold
+	Space Top		: 	0.25
+
+[Field: VIMEnableintegration]
+
+    Use         	: 	Logical Field
+    Storage     	: 	VIMEnableintegration
+	Sub Form		: 	VIMEnableintegrationExploadReport	: $$Value
+
+
+
+[Report:VIMEnableintegrationExploadReport]
+	
+	Title		: $$LocaleString:"VIM Integration Details"
+
+	Form		: VIMEnableintegrationExploadForm
+	
+	Object		: Company
+	
+[Form:VIMEnableintegrationExploadForm]
+	
+	Part			: VIMEnableintegrationExpload
+	
+	Space Bottom    : 1
+	Space Left		: 1
+	Space Right		: 1
+	Space Top		: 1
+    Full Width      : No
+    Full Height     : No
+	
+	Width			: 55% Screen
+
+	Background		: White
+
+    Horizontal Align: Left
+    Vertical Align  : Bottom
+
+	Option			: Small Size Form
+	
+[Part: VIMEnableintegrationExpload]
+	
+	lines			: 	Form SubTitle,VIMCompanyCode,/*VIMCompanyAPIKey,VIMCompanyAPISecret,*/+
+						VIMIntergrationTitleURL,+
+						VIMTRANSDownloadURL,VIMTRANSDownloadURLStatus,+
+						VIMTRANSDownloadPurchURL,VIMTRANSDownloadPurchURLStatus,+
+						VIMTRANSDownloadPaymeURL,VIMTRANSDownloadPaymeURLStatus,+	
+						VIMTRANSDownloadRecepURL,VIMTRANSDownloadRecepURLStatus,+
+						VIMIntergrationTitleVCHTpye,+
+						VIMTRANSValueSalesVCHType,VIMTRANSValueSalesLedger,+
+						VIMTRANSValuePurchVCHType,VIMTRANSValuePurchLedger,+
+						VIMTRANSValuePaymeVCHType,+
+						VIMTRANSValueReciptVCHType
+						
+
+	Local			: 	Line	: Default		: Space Top		: 0.3
+	Local			: 	Line	: Default		: Space Bottom	: 0.3
+		
+	Local			: 	Line	: Default		: Local			: Field	: Medium Prompt	: Width	: 23
+	
+	Local			:   Field	: Form SubTitle	: Set as		: "Integration Details"
+	
+	
+
+
+[Line:  VIMCompanyCode]
+
+	Field			:	Medium Prompt, VIMCompanyCode
+	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"Authorized Compny Code :"	
+	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+	Local 			: 	Field : Default 	  : Style   	: Small Bold
+	
+	Border			: Thin Bottom
+        
+[Field: VIMCompanyCode]
+
+    Use          	: 	Name Field
+    Storage      	: 	VIMCompanyCode
+    Case    	 	: 	Normal
+    Width        	: 	20
+    Style		 	: 	Small Bold
+	ASCIIOnly	 	: 	Yes
+	KBLanguage   	: 	@@EnglishLanguageID
+    Max  		 	: 	6
+
+
+[Line:  VIMCompanyAPIKey]
+
+	Field			:	Medium Prompt, VIMCompanyAPIKey;,VIMCompanyAPISecret
+	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"API Key:"	
+	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+	Local 			: 	Field : Default 	  : Style   	: Small Bold
+	
+	Border			: Thin Bottom
+        
+[Field: VIMCompanyAPIKey]
+
+    Use          	: 	Name Field
+    Storage      	: 	VIMCompanyAPIKey	
+    Case    	 	: 	Normal
+    Width        	: 	20
+    Style		 	: 	Small Bold
+	ASCIIOnly	 	: 	Yes
+	KBLanguage   	: 	@@EnglishLanguageID
+    Max  		 	: 	6
+
+[Line:  VIMCompanyAPISecret]
+
+	Field			:	Medium Prompt, VIMCompanyAPISecret
+	Local			: 	Field : Medium Prompt : Info 		: $$LocaleString:"API Secret:"	
+	Local			: 	Field : Medium Prompt : Color 		: Royal Blue
+	Local 			: 	Field : Default 	  : Style   	: Small Bold
+	
+	Border			: Thin Bottom
+  
+[Field: VIMCompanyAPISecret]
+
+    Use          	: 	Name Field
+    Storage      	: 	VIMCompanyAPISecret
+    Case    	 	: 	Normal
+    Width        	: 	20
+    Style		 	: 	Small Bold
+	ASCIIOnly	 	: 	Yes
+	KBLanguage   	: 	@@EnglishLanguageID
+    Max  		 	: 	6
+	
+
+ 
+[Line: VIMIntergrationTitleURL]
+
+	Field			: 	Name Field
+	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Transaction URL :-"
+	Local			: 	Field	: Name Field	: Border	: Double Bottom
+	Local			: 	Field 	: Name Field	: Color		: Black
+	
+	Space Top 		: 	0.25
+	Space Bottom	: 	0.5
+	
+
+
+[Line: VIMTRANSDownloadURL]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Sales Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURL
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadURLStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadURLStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Sales Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadURLStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadURLStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+	
+[Line: VIMTRANSDownloadPurchURL]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadPurchURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Purchase Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadPurchURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadPurchURL
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadPurchURLStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadPurchURLStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Purchase Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadPurchURLStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadPurchURLStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+	
+[Line: VIMTRANSDownloadPaymeURL]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadPaymeURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Payment Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadPaymeURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadPaymeURL
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadPaymeURLStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadPaymeURLStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Payment Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadPaymeURLStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadPaymeURLStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+	
+;;;;;;;
+[Line: VIMTRANSDownloadRecepURL]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadRecepURL
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Receipt Download URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadRecepURL]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadRecepURL
+	 Full Width 	: Yes	
+	 Max			: 1000
+	 
+[Line: VIMTRANSDownloadRecepURLStatus]
+	
+	Fields      	: Medium Prompt, VIMTRANSDownloadRecepURLStatus
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Trans-Receipt Status URL :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSDownloadRecepURLStatus]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSDownloadRecepURLStatus
+	 Full Width 	: Yes	
+	 Max			: 1000
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+[Line: VIMIntergrationTitleVCHTpye]
+
+	Field			: 	Name Field
+	Local			: 	Field	: Name Field	: Info 		: $$LocaleString:"Transaction Values :-"
+	Local			: 	Field	: Name Field	: Border	: Double Bottom
+	Local			: 	Field 	: Name Field	: Color		: Black
+	
+	Space Top 		: 	0.25
+	Space Bottom	: 	0.5
+	
+
+[Line: VIMTRANSValueSalesVCHType]
+	
+	Fields      	: Medium Prompt, VIMTRANSValueSalesVCHType
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Voucher Type - Pick Slip[Sales] :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+	
+[Field: VIMTRANSValueSalesVCHType]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSValueSalesVCHType
+	 Set as			: $VIMTRANSValueSalesVCHType
+	 Table			: VIMTRANSValueSalesVCHTypeColl
+	 Show Table		: Always
+	 Full Width 	: Yes	
+	 
+[Table: VIMTRANSValueSalesVCHTypeColl]
+	
+    Title       	: $$LocaleString:"List of Voucher Types"
+    Type        	: Voucher Type
+	Child Of		: $$VchTypeSales
+	Belongs To		: Yes
+	Fetch			: Name, IsActive
+	Format      	: $$Name, 30
+    Align       	: Right
+    FullHeight  	: Yes
+
+
+[Line: VIMTRANSValueSalesLedger]
+	
+	Fields      	: Medium Prompt, VIMTRANSValueSalesLedger
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Sales Ledger - Pick Slip[Sales] :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSValueSalesLedger]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSValueSalesLedger
+	 Table			: VIMTRANSValueSalesLedgerColl
+	 Show Table		: Always
+	 Full Width 	: Yes	
+	 
+[Table: VIMTRANSValueSalesLedgerColl]
+	
+	Title       	: $$LocaleString:"List of Ledger"
+	Type			: Ledger
+	Child Of		: $$GroupSales
+	Belongs To		: Yes
+	Fetch			: Name, IsActive
+	Format      	: $$Name, 30
+    Align       	: Right
+    FullHeight  	: Yes
+	 
+;;;;;;
+
+[Line: VIMTRANSValuePurchVCHType]
+	
+	Fields      	: Medium Prompt, VIMTRANSValuePurchVCHType
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Voucher Type - Pick Slip[Purchase] :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+	
+[Field: VIMTRANSValuePurchVCHType]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSValuePurchVCHType
+	 Set as			: $VIMTRANSValuePurchVCHType
+	 Table			: VIMTRANSValuePurchVCHTypeColl
+	 Show Table		: Always
+	 Full Width 	: Yes	
+	 
+[Table: VIMTRANSValuePurchVCHTypeColl]
+	
+    Title       	: $$LocaleString:"List of Voucher Types"
+    Type        	: Voucher Type
+	Child Of		: $$VchTypePurchase
+	Belongs To		: Yes
+	Fetch			: Name, IsActive
+	Format      	: $$Name, 30
+    Align       	: Right
+    FullHeight  	: Yes
+
+
+[Line: VIMTRANSValuePurchLedger]
+	
+	Fields      	: Medium Prompt, VIMTRANSValuePurchLedger
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Sales Ledger - Pick Slip[Purchase] :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+[Field: VIMTRANSValuePurchLedger]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSValuePurchLedger
+	 Table			: VIMTRANSValuePurchLedgerColl
+	 Show Table		: Always
+	 Full Width 	: Yes	
+	 
+[Table: VIMTRANSValuePurchLedgerColl]
+	
+	Title       	: $$LocaleString:"List of Ledger"
+	Type			: Ledger
+	Child Of		: $$GroupPurchase
+	Belongs To		: Yes
+	Fetch			: Name, IsActive
+	Format      	: $$Name, 30
+    Align       	: Right
+    FullHeight  	: Yes
+
+
+
+[Line: VIMTRANSValuePaymeVCHType]
+	
+	Fields      	: Medium Prompt, VIMTRANSValuePaymeVCHType
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Voucher Type - [Payment] :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+	
+[Field: VIMTRANSValuePaymeVCHType]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSValuePaymeVCHType
+	 Set as			: $VIMTRANSValuePaymeVCHType
+	 Table			: VIMTRANSValuePaymeVCHTypeColl
+	 Show Table		: Always
+	 Full Width 	: Yes	
+	 
+[Table: VIMTRANSValuePaymeVCHTypeColl]
+	
+    Title       	: $$LocaleString:"List of Voucher Types"
+    Type        	: Voucher Type
+	Child Of		: $$VchTypePayment
+	Belongs To		: Yes
+	Fetch			: Name, IsActive
+	Format      	: $$Name, 30
+    Align       	: Right
+    FullHeight  	: Yes
+
+
+
+[Line: VIMTRANSValueReciptVCHType]
+	
+	Fields      	: Medium Prompt, VIMTRANSValueReciptVCHType
+	Local       	: Field : Medium Prompt : Info    		: $$LocaleString:"Voucher Type - [Receipt] :"
+	Local       	: Field : Medium Prompt : Color			: Royal Blue
+	Space Top   	: 0.5
+	Local 			: Field : Default : Style  : Small Bold
+	
+	
+	
+[Field: VIMTRANSValueReciptVCHType]
+	
+     Use        	: Name Field
+     Storage    	: VIMTRANSValueReciptVCHType
+	 Set as			: $VIMTRANSValueReciptVCHType
+	 Table			: VIMTRANSValueReciptVCHTypeColl
+	 Show Table		: Always
+	 Full Width 	: Yes	
+	 
+[Table: VIMTRANSValueReciptVCHTypeColl]
+	
+    Title       	: $$LocaleString:"List of Voucher Types"
+    Type        	: Voucher Type
+	Child Of		: $$VchTypeReceipt
+	Belongs To		: Yes
+	Fetch			: Name, IsActive
+	Format      	: $$Name, 30
+    Align       	: Right
+    FullHeight  	: Yes
+
+
+
+

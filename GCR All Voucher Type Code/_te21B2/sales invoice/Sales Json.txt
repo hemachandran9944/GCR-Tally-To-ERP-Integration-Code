@@ -1,0 +1,372 @@
+
+
+[Collection: Download_TRANS_URL]
+	
+;	Data Source  		: File  JSON  : "D:\Projects\GCR\Json\New Sales.json"
+	
+	Data Source  		: HTTP JSON : @@VIMMVCHDownloadURL
+		
+	RemoteRequest		: HTTP_POST_Download_TRANS : UTF8
+		
+	JSON Object			: Download_TRANS_Response
+	Fetch 				: .*.	
+	Client Only			: Yes
+
+[Object: Download_TRANS_Response]
+	
+	Collection			: message		: message
+	
+[#Object: message]
+
+	Storage				: tallycode			: String
+	Storage				: tallyname			: String
+	Storage				: tallyserialno		: String
+	Storage				: salesguid			: String
+	Storage				: ipaddress			: String
+	Storage				: systemname		: String
+	Storage				: createduser		: String
+	Storage				: requesttype		: String
+	
+	Collection			: saleslist		: saleslist
+		
+[Object: saleslist]
+
+	Storage				: invoicenumber  			: String
+	Storage				: invoicedate  				: String
+	Storage				: narration  				: String
+	Storage				: customername 				: String
+	Storage				: vchtype  					: String
+	Storage				: invoicemode  				: String
+	Storage				: reference  				: String
+	Storage				: salesledger  				: String
+	Storage				: gsttype  					: String
+	Storage				: vchclass  				: String
+	Storage				: deliverynoteno  			: String
+	Storage				: deliverynotedate  		: String
+	Storage				: dispatchdocno  			: String
+	Storage				: dipatchthrough  			: String
+	Storage				: destination  				: String
+	Storage				: lrrnumber  				: String
+	Storage				: lrrdate  					: String
+	Storage				: vehiclenumber  			: String
+	Storage				: ordernumber  				: String
+	Storage				: orderdate  				: String
+	Storage				: modeofpayment  			: String
+	Storage				: otherreference  			: String
+	Storage				: termsofdelivery  			: String
+	Storage				: buyername  				: String
+	Storage				: buyeraddress1  			: String
+	Storage				: buyeraddress2  			: String
+	Storage				: buyeraddress3  			: String
+	Storage				: buyeraddress4  			: String
+	Storage				: buyeraddress5  			: String
+	Storage				: country  					: String
+	Storage				: buyerstate  				: String
+	Storage				: placeofsupply  			: String
+	Storage				: buyergstinnumber  		: String
+	Storage				: deliveryname  			: String
+	Storage				: deliveryaddress1  		: String
+	Storage				: deliveryaddress2  		: String
+	Storage				: deliveryaddress3  		: String
+	Storage				: deliveryaddress4  		: String
+	Storage				: deliveryaddress5  		: String
+	Storage				: consigneestate  			: String
+	Storage				: consigneegstinnumber  	: String
+	Storage				: subvalue  				: String
+	Storage				: roundoffledger  			: String
+	Storage				: roundoffamount  			: String
+	Storage				: invoicevalue  			: String
+	Storage				: irn  						: String
+	Storage				: ackno  					: String
+	Storage				: ackdate  					: String
+	Storage				: SignedInvoice  			: String
+	Storage				: SignedQRCode  			: String		
+	Storage				: ewaybillno  				: String
+	Storage				: ewaybillnodate  			: String
+	
+
+
+	Collection			: vchproductlist	: vchproductlist
+	Collection			: vchledgerlist		: vchledgerlist
+		
+[#Object: vchproductlist]
+
+	Storage				: invoicenumber				: String
+	Storage				: product					: String
+	Storage				: productdescription		: String
+	Storage				: parent					: String
+	Storage				: partno					: String
+	Storage				: productgodown				: String
+	Storage				: unit						: String 
+	Storage				: Altunit					: String
+	Storage				: productqty				: String
+	Storage				: productAltqty				: String
+	Storage				: productrate				: String
+	Storage				: producthsn				: String
+	Storage				: productigstpercentage		: String
+	Storage				: productcgstpercentage		: String
+	Storage				: productsgstpercentage		: String
+	Storage				: taxamount					: String
+	Storage				: taxableamount				: String
+	Storage				: productvalue				: String
+	
+[Object: vchledgerlist]
+
+	Storage				: invoicenumber				: String
+	Storage				: additionalledger			: String
+	Storage				: parent					: String
+	Storage				: rateofpercentage			: String
+	Storage				: additionalledgervalue		: String
+
+[Report: HTTP_POST_Download_TRANS]
+  
+	Form  				:  HTTP_POST_Download_TRANS
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_TRANS]
+	
+    Parts 				:  HTTP_POST_Download_TRANS
+
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_TRANS]
+
+    Lines				:  HTTP_POST_Download_TRANS
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_TRANS]
+
+	Fields 				:  JSONCMPTallyCode_Download_TRANS,JSONCMPTallyName_Download_TRANS,JSONCMPTallySerial_Download_TRANS,JSONCMPTallyrequesttype_Download_TRANS
+	
+[Field: JSONCMPTallyCode_Download_TRANS]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Download_TRANS]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Download_TRANS]
+		
+	Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Download_TRANS]
+		
+	Set As 				:  "Sales"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Sales Import
+
+	
+[System: Formulae]
+	
+	DownloadSTKRate	: $$TgtObject:##Download_TRANS_productrate / $$TgtObject:##Download_TRANS_unit;$$LocaleString:##Download_TRANS_productrate+$$LocaleString:"/"+$$LocaleString:##Download_TRANS_unit
+	
+
+
+
+
+
+[Function: LedgerCreationFunction]
+	
+	010		: If	: $$IsEmpty:$Name:Ledger:"Rounding Off"
+	
+	100		: NEW OBJECT	: Ledger	
+	
+	110		:	SET VALUE	: Name				: $$LocaleString:"Rounding Off"
+	120		:	SET VALUE	: Parent			: $$LocaleString:"Indirect Expenses"
+	
+	130		:   Insert Collection Object: MAILINGNAME
+	
+	135		: 	Set Value	: MAILINGNAME		: $$LocaleString:"Rounding Off"
+	
+	140		: 	Set Target:..
+	
+	150		: 	Set Value	: TAXTYPE			: $$LocaleString:"Others"
+	160		: 	Set Value	: ROUNDINGMETHOD	: $$LocaleString:"Normal Rounding"
+	170		: 	Set Value	: ROUNDINGLIMIT 	: $$LocaleString:"1"
+	180		: 	Set Value	: VATDEALERNATURE 	: $$LocaleString:"Invoice Rounding"
+	
+	190		: Accept Alter
+
+	200		: End If
+
+	
+[Function: SalLedgerMasterCreate]
+	
+	010		: If	: $$IsEmpty:$Name:Ledger:$customername
+	020		: NEW OBJECT	: Ledger	
+	
+	030		:	SET VALUE	: Name					: $$LocaleString:$customername
+	040		:	SET VALUE	: Parent				:"Sundry Debtors"
+	
+	050		:	SET VALUE	: PRIORSTATENAME		: $$LocaleString:""
+	060		:	SET VALUE	: COUNTRYNAME			: $$LocaleString:""
+	070		:	SET VALUE	: GSTREGISTRATIONTYPE   : $$LocaleString:""
+	080		:	SET VALUE	: VATDEALERTYPE         : $$LocaleString:""
+	090		:	SET VALUE	: COUNTRYOFRESIDENCE    : $$LocaleString:""
+	100		:	SET VALUE	: LEDSTATENAME          : $$LocaleString:""
+	180 	:	Set Target:...
+	
+	190		: Create Target
+
+	200		: End If
+
+
+
+
+[Function: SalAccountLedgerMasterCreate]
+	
+	010		: If			: $$IsEmpty:$Name:Ledger:$additionalledger
+	
+	020		: NEW OBJECT	: Ledger	
+	
+	030		: SET VALUE	: Name					: $additionalledger
+	040		: SET VALUE	: Parent				: "Sales Accounts"
+	
+	180 	: Set Target:...
+	
+	190		: Create Target
+
+	200		: End If	
+
+[Function: SalLedgerCGSTMasterCreate]
+	
+	010		: If	: $$IsEmpty:$Name:Ledger:$additionalledger
+	
+	020		: NEW OBJECT	: Ledger	
+	
+	030		: SET VALUE	: Name					: $$LocaleString:"Output  CGST"
+	040		: SET VALUE	: Parent				: $$LocaleString:"Duties & Taxes"
+	050		: SET VALUE	: TAXTYPE				: $$LocaleString:"GST"
+	060		: SET VALUE	: GSTDUTYHEAD           : $$LocaleString:"Central Tax"
+	070		: SET VALUE	: RATEOFTAXCALCULATION  : $$LocaleString:"9"
+	180 	: Set Target:...
+	190		: Create Target
+
+	200		: End If
+
+[Function: SalLedgerSGSTMasterCreate]
+	
+	010		: If	: $$IsEmpty:$Name:Ledger:$additionalledger
+	
+	020		: NEW OBJECT	: Ledger	
+	
+	030		: SET VALUE	: Name					: $$LocaleString:"Output  SGST @ 9%"
+	040		: SET VALUE	: Parent				: $$LocaleString:"Duties & Taxes"
+	050		: SET VALUE	: TAXTYPE				: $$LocaleString:"GST"
+	060		: SET VALUE	: GSTDUTYHEAD           : $$LocaleString:"State Tax"
+	070		: SET VALUE	: RATEOFTAXCALCULATION  : $$LocaleString:"9"
+	180 	: Set Target:...
+	190		: Create Target
+
+	200		: End If
+
+
+
+[Function: SalLedgerIGSTMasterCreate]
+	
+	010		: If	: $$IsEmpty:$Name:Ledger:$additionalledger
+	
+	020		: NEW OBJECT	: Ledger	
+	
+	030		: SET VALUE	: Name					: $$LocaleString:"Output  IGST @ 18%"
+	040		: SET VALUE	: Parent				: $$LocaleString:"Duties & Taxes"
+	050		: SET VALUE	: TAXTYPE				: $$LocaleString:"GST"
+	060		: SET VALUE	: GSTDUTYHEAD           : $$LocaleString:""
+	070		: SET VALUE	: RATEOFTAXCALCULATION  : $$LocaleString:"18"
+	180 	: Set Target:...
+	190		: Create Target
+
+	200		: End If
+	
+[Function: SalLocationFunction]
+
+	010		: If	: $$IsEmpty:$Name:Godown:$productgodown
+		
+	020 	: NEW OBJECT		: Godown
+  	030		: SET VALUE    		: Name   	                   : $$LocaleString:$productgodown
+	040		: SET VALUE 		: Parent 			           : " Primary"
+	
+	070		: Create Target
+	
+	080		: End if	
+	
+	
+			
+;[#Menu: Gateway of Tally]
+;
+;	
+;	Add		: Item	:Mna:Call:	SalStockFunction  
+
+[Function: StockGroup]
+	
+		
+	015		: If	: $$IsEmpty:$Name:StockGroup:$parent
+	
+	020		:   NEW OBJECT	: StockGroup
+;	025		: Msg Box: ##Download_TRANS_parent :$parent
+	030		:	SET VALUE	: Name							: $$LocaleString:$parent;"Happy"
+	040		:	SET VALUE	: Parent						: "Primary"
+	060	 	: 	Save Target; Target	
+	
+	070		: End If
+
+
+[Function:StockUnit]
+	
+	1000		: If				: $$IsEmpty:$Name:Unit:$Unit
+	1002	 	: New Object		: Unit		
+	1003	 	: Set Value			: Name					: $$LocaleString:$unit;"Nos"
+	1004	 	: Set Value			: IsSimpleUnit			: Yes		
+	1005	 	: Create Target		
+	
+	1010		: End If
+	
+[Function: SalStockFunction]
+	010		: If	: $$IsEmpty:$Name:StockItem:$product
+	
+	2020		:   NEW OBJECT	: StockItem
+
+	2030		:	SET VALUE	: Name							: $$LocaleString:$product;$product;"10574 Vishnu TAN [MRP-679.00]"
+	2040		:	SET VALUE	: Parent						: $$LocaleString:$parent;"Happy"
+	2050		:	SET VALUE	: GSTAPPLICABLE					: "Applicable" 
+	2060		:	SET VALUE	: BASEUNITS						: $$LocaleString:$unit;"Nos"
+
+	5190	 	: Create Target
+	6000		: End If
+	
+[Function: SalVoucherAlterStartFunction]
+	
+	100		: NEW OBJECT	: VoucherType		: @@VIMTRANSValueSalesVCHType
+	102		: Set Value		: Name				: @@VIMTRANSValueSalesVCHType
+	110		: Set Value		: NUMBERINGMETHOD	: $$LocaleString:"Automatic (Manual Override)"
+	120		: Set Value		: PREVENTDUPLICATES	: "Yes"
+	
+	
+
+	190		: Accept Alter
+	
+[Function: SalVoucherAlterEndFunction]
+	
+	100		: NEW OBJECT	: VoucherType		: @@VIMTRANSValueSalesVCHType
+
+	110		: Set Value		: NUMBERINGMETHOD	: "Manual"
+	120		: Set Value		: PREVENTDUPLICATES	: "Yes"
+	
+	190		: Accept Alter
+
+
+

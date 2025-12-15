@@ -1,0 +1,121 @@
+
+
+[Collection: Download_TRANS_URL_Receipt]
+;	Data Source  		: File JSON :"D:\Projects\GCR\Json\New Receipt.json"
+	
+	Data Source  		: HTTP JSON : @@VIMTRANSDownloadRecepURL
+		
+	RemoteRequest		: HTTP_POST_Download_TRANSReceipt  : UTF8
+		
+	JSON Object			: Download_TRANS_Response_Receipt
+		
+	Client Only			: Yes
+
+[Object: Download_TRANS_Response_Receipt]
+	
+	Collection			: message		: message
+	
+[#Object: message]
+
+	Storage				: tallycode			: String
+	Storage				: tallyname			: String
+	Storage				: tallyserialno		: String
+	Storage				: Receiptguid		: String
+	Storage				: ipaddress			: String
+	Storage				: systemname		: String
+	Storage				: createduser		: String
+	Storage				: requesttype		: String
+	
+	Collection			: Receiptlist	: Receiptlist
+		
+[#Object: Receiptlist]
+
+	Storage				: invoicenumber					: String
+	Storage				: invoicedate					: String
+	Storage				: narration						: String
+	Storage				: customername					: String
+	Storage				: vchtype						: String
+	Storage				: invoicemode					: String
+	Storage				: subvalue						: String
+    Storage				: roundoffledger                : String 
+    Storage				: roundoffamount                : String 
+    Storage				: invoicevalue					: String
+    
+	Collection			: vchledgerlist	: vchledgerlist
+	
+[#Object: vchledgerlist]
+
+	Storage				: invoicenumber			: String
+	Storage				: additionalledger		: String
+	Storage				: parent				: String
+	Storage				: additionalledgervalue	: String
+	
+	Collection			: bankAllocation	: bankAllocation
+	
+[#Object: bankAllocation]
+
+	Storage		    	: transactiontype			: string
+    Storage		    	: transactionAmount			: string
+    Storage		    	: instNo					: string
+    Storage		    	: instDate					: string
+    Storage		    	: bankname					: string
+    Storage		    	: favouringNameReceivedName : string
+
+	
+[Report: HTTP_POST_Download_TRANSReceipt]
+  
+	Form  				:  HTTP_POST_Download_TRANSReceipt
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_TRANSReceipt]
+	
+    Parts 				:  HTTP_POST_Download_TRANSReceipt
+
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_TRANSReceipt]
+
+    Lines				:  HTTP_POST_Download_TRANSReceipt
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_TRANSReceipt]
+
+	Fields 				:  JSONCMPTallyCode_Download_TRANSReceipt,JSONCMPTallyName_Download_TRANSReceipt,+
+						   JSONCMPTallySerial_Download_TRANSReceipt,JSONCMPTallyrequesttype_Download_TRANSReceipt
+	
+[Field: JSONCMPTallyCode_Download_TRANSReceipt]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Download_TRANSReceipt]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Download_TRANSReceipt]
+		
+	Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Download_TRANSReceipt]
+		
+	Set As 				:  "Receipt"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Sales Import
+
+
+	
+
+
+

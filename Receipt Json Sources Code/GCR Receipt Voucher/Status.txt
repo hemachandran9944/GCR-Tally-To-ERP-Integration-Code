@@ -1,0 +1,8 @@
+[System:Formula]
+
+currentDate  			   : $$LocaleString:$$SysInfo:SYSTEMDATE
+TallyDefaultAppPath        : $$SysInfo:ApplicationPath
+currentdate_LogFile        : @@TallyDefaultAppPath+"\"+@@currentDate+".log"
+
+ActiveLicense			   : $$LocaleString:"License is active. Download not allowed!"
+Infarmation		           : $$LocaleString:"Information"

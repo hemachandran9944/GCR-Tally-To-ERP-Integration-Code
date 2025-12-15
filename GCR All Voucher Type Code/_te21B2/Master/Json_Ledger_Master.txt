@@ -1,0 +1,292 @@
+
+
+[Report: HTTP_POST_Upload_Master_Ledger]
+  
+	Form  				: HTTP_POST_Upload_Master_Ledger
+	Plain JSON 			: No
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Upload_Master_Ledger]
+	
+    Parts 				: HTTP_POST_Upload_Master_Ledger
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Upload_Master_Ledger]
+
+    Lines				: HTTP_POST_Upload_Master_Ledger
+	
+	Scroll				: Vertical
+	
+
+[Line: HTTP_POST_Upload_Master_Ledger]
+
+	Fields 				: JSONUploadCMPTallyCode_Ledger,JSONUploadCMPTallyName_Ledger,JSONUploadCMPTallySerial_Ledger,+
+						  JSONUploadCMPTallyrequesttype_Ledger
+	Explode				: JSONUploadLEDGER	: yes
+
+[Field: JSONUploadCMPTallyCode_Ledger]
+		
+	Set As 				: $VIMCompanyCode:Company:##SVCurrentCompany
+	
+	JSONTag				: "tallycode"
+	
+[Field: JSONUploadCMPTallyName_Ledger]
+		
+	Set As 				: $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: "tallyname"
+	
+[Field: JSONUploadCMPTallySerial_Ledger]
+		
+	Set As 				: $$LicenseInfo:SerialNumber
+				
+	JSONTag				: "tallyserialno"
+	
+[Field: JSONUploadCMPTallyrequesttype_Ledger]
+		
+	Set As 				: "LEDGER"
+				
+	JSONTag				: "requesttype"
+	
+[Part: JSONUploadLEDGER]
+	
+	Lines				: JSONUploadLEDGER
+
+	Repeat				: JSONUploadLEDGER	: ListofLedgers
+
+	Scroll				: Vertical
+	
+[Line: JSONUploadLEDGER]
+	
+	Field				: JSONUploadledgername,JSONUploadledgercode,JSONUploadledgergroup,JSONUploadledgermailing,JSONUploadledgeraddress,+
+						  JSONUploadledgercountry,JSONUploadledgerstate,+
+						  JSONUploadledgerpincode,JSONUploadledgermobile,JSONUploadledgeremail,JSONUploadledgergstin,+
+						  JSONUploadledgerpan,JSONUploadledgerregtype,JSONUploadledgeraccountholder,+
+						  JSONUploadledgeraccountno,JSONUploadledgerifsc,JSONUploadledgerbank,JSONUploadledgerbranch,+
+						  JSONUploadledgertaxability,JSONUploadledgerhsn,JSONUploadledgerigst,+
+						  JSONUploadledgercgst,JSONUploadledgersgst,JSONUploadledgercess,JSONUploadledgertypesupply,JSONUploadledgertaxhead,+
+						  JSONUploadledgertypeoftax,JSONUploadledgertaxpercentage,+
+						  JSONUploadledgercreditperiod,JSONUploadledgercreditlimit,JSONUploadledgerguid,JSONUploadipaddress,+
+						  JSONUploadsystemname,JSONUploadcreateduser
+	JSONTag				: "ledgerlist"
+	
+[Field: JSONUploadledgername]
+		
+	Set As 				: if NOT $$IsEmpty:$NAME	Then $NAME Else "Null" 
+				
+	JSONTag				: "ledgername"
+	
+[Field: JSONUploadledgercode]
+		
+	Set As 				: if NOT $$IsEmpty:@NAME	Then @NAME Else "Null"
+
+	Name				: $..Name[2].Name
+				
+	JSONTag				: "ledgercode"
+	
+[Field: JSONUploadledgergroup]
+		
+	Set As 				: if NOT $$IsEmpty:$PARENT	Then $PARENT Else "Null" 
+				
+	JSONTag				: "ledgergroup"
+	
+[Field: JSONUploadledgermailing]
+		
+	Set As 				: if NOT $$IsEmpty:@MAILINGNAME	Then @MAILINGNAME Else "Null" 
+	
+	MAILINGNAME			: $.MAILINGNAME;[1].MAILINGNAME
+				
+	JSONTag				: "ledgermailing"
+	
+[Field: JSONUploadledgeraddress]
+		
+	Set As 				: if NOT $$IsEmpty:@Address	Then @Address Else "Null" 
+
+	Address1			: $.ADDRESS[1].ADDRESS
+	Address2			: $.ADDRESS[2].ADDRESS
+	Address3			: $.ADDRESS[3].ADDRESS
+	
+	Address				: $$LocaleString:@Address1+$$LocaleString:" , "+$$LocaleString:@Address2+$$LocaleString:" , "++
+						  $$LocaleString:@Address3
+				
+	JSONTag				: "ledgeraddress"
+	
+[Field: JSONUploadledgercountry]
+		
+	Set As 				: if NOT $$IsEmpty:$COUNTRYNAME	Then $COUNTRYNAME Else "Null" 
+				
+	JSONTag				: "ledgercountry"
+	
+[Field: JSONUploadledgerstate]
+		
+	Set As 				: if NOT $$IsEmpty:$LEDSTATENAME	Then $LEDSTATENAME Else "Null" 
+				
+	JSONTag				: "ledgerstate"
+	
+[Field: JSONUploadledgerpincode]
+		
+	Set As 				: if NOT $$IsEmpty:$PINCODE	Then $PINCODE Else "Null" 
+				
+	JSONTag				: "ledgerpincode"
+	
+[Field: JSONUploadledgermobile]
+		
+	Set As 				: if NOT $$IsEmpty:$LEDGERMOBILE	Then $LEDGERMOBILE Else "Null" 
+				
+	JSONTag				: "ledgermobile"
+	
+[Field: JSONUploadledgeremail]
+		
+	Set As 				: if NOT $$IsEmpty:$EMAIL	Then $EMAIL Else "Null" 
+				
+	JSONTag				: "ledgeremail"
+	
+[Field: JSONUploadledgergstin]
+		
+	Set As 				: if NOT $$IsEmpty:$PARTYGSTIN	Then $PARTYGSTIN Else "Null" 
+				
+	JSONTag				: "ledgergstin"
+	
+[Field: JSONUploadledgerpan]
+		
+	Set As 				: if NOT $$IsEmpty:$INCOMETAXNUMBER	Then $INCOMETAXNUMBER Else "Null" 
+				
+	JSONTag				: "ledgerpan"
+	
+[Field: JSONUploadledgerregtype]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTREGISTRATIONTYPE	Then $GSTREGISTRATIONTYPE Else "Null" 
+				
+	JSONTag				: "ledgerregtype"
+	
+[Field: JSONUploadledgeraccountholder]
+		
+	Set As 				: if NOT $$IsEmpty:$BankAccHolderName	Then $BankAccHolderName Else "Null" 
+				
+	JSONTag				: "ledgeraccountholder"
+	
+[Field: JSONUploadledgeraccountno]
+		
+	Set As 				: if NOT $$IsEmpty:$BankDetails	Then $BankDetails Else "Null" 
+				
+	JSONTag				: "ledgeraccountno"
+	
+[Field: JSONUploadledgerifsc]
+		
+	Set As 				: if NOT $$IsEmpty:$IFSCode	Then $IFSCode Else "Null" 
+				
+	JSONTag				: "ledgerifsc"
+	
+[Field: JSONUploadledgerbank]
+		
+	Set As 				: if NOT $$IsEmpty:$BankingConfigBank	Then $BankingConfigBank Else "Null" 
+				
+	JSONTag				: "ledgerbank"
+	
+[Field: JSONUploadledgerbranch]
+		
+	Set As 				: if NOT $$IsEmpty:$BankBranchName	Then $BankBranchName Else "Null" 
+				
+	JSONTag				: "ledgerbranch"
+	
+[Field: JSONUploadledgertaxability]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].Taxability	Then $GSTDetails[Last].Taxability Else "Null" 
+				
+	JSONTag				: "ledgertaxability"
+	
+[Field: JSONUploadledgerhsn]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].HSNCODE	Then $GSTDetails[Last].HSNCODE Else "Null" 
+				
+	JSONTag				: "ledgerhsn"
+	
+[Field: JSONUploadledgerigst]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate+
+						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsIGST].GSTRate Else "Null" 
+				
+	JSONTag				: "ledgerigst"
+	
+[Field: JSONUploadledgercgst]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate+
+						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsCGST].GSTRate Else "Null"
+				
+	JSONTag				: "ledgercgst"
+	
+[Field: JSONUploadledgersgst]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate+
+						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsSGST].GSTRate Else "Null"
+				
+	JSONTag				: "ledgersgst"
+	
+[Field: JSONUploadledgercess]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate+
+						  Then $GSTDetails[Last].StatewiseDetails[1, @@IsAnyState].RateDetails[1, @@IsAddlCess].GSTRate Else "Null" 
+				
+	JSONTag				: "ledgercess"
+	
+[Field: JSONUploadledgertypesupply]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTTYPEOFSUPPLY	Then $GSTTYPEOFSUPPLY Else "Null" 
+				
+	JSONTag				: "ledgertypesupply"
+	
+[Field: JSONUploadledgertaxhead]
+		
+	Set As 				: if NOT $$IsEmpty:$TaxType	Then $TaxType Else "Null" 
+				
+	JSONTag				: "ledgertaxhead"
+	
+[Field: JSONUploadledgertypeoftax]
+		
+	Set As 				: if NOT $$IsEmpty:$GSTDUTYHEAD	Then $GSTDUTYHEAD Else "Null" 
+				
+	JSONTag				: "ledgertypeoftax"
+	
+[Field: JSONUploadledgertaxpercentage]
+		
+	Set As 				: if NOT $$IsEmpty:$RateOfTaxCalculation	Then $RateOfTaxCalculation Else "Null" 
+				
+	JSONTag				: "ledgertaxpercentage"
+	
+[Field: JSONUploadledgercreditperiod]
+		
+	Set As 				: if NOT $$IsEmpty:$BillCreditPeriod	Then $BillCreditPeriod Else "Null" 
+				
+	JSONTag				: "ledgercreditperiod"
+	
+[Field: JSONUploadledgercreditlimit]
+		
+	Set As 				: if NOT $$IsEmpty:$CreditLimit	Then $CreditLimit Else "Null" 
+				
+	JSONTag				: "ledgercreditlimit"
+	
+[Field: JSONUploadledgerguid]
+		
+	Set As 				: if NOT $$IsEmpty:$GUID	Then $GUID Else "Null" 
+				
+	JSONTag				: "ledgerguid"
+	
+[Field: JSONUploadipaddress]
+		
+	Set As 				: $$SysInfo:IPAddress
+				
+	JSONTag				: "ipaddress"
+
+[Field: JSONUploadsystemname]
+		
+	Set As 				: $$SysInfo:SystemName
+				
+	JSONTag				: "systemname"
+
+[Field: JSONUploadcreateduser]
+		
+	Set As 				: $$SysInfo:WindowsUser
+				
+	JSONTag				: "createduser"
+	
+

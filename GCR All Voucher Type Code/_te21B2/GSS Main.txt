@@ -1,0 +1,102 @@
+ 
+[#Field:default]
+	
+	Add	: Tooltip	: $$DescName
+	
+
+	
+[Object: message]
+[Object: Paymentlist]	
+[Object: vchproductlist]
+[Object:bankAllocationlist]
+[Object: additionalledgerlist]	
+[Object: Receiptlist]
+
+[Include:Setting\Setting.txt]
+[Include:Setting\UDF.txt]
+
+[Include:sales invoice\Sales Function.txt]
+[Include:sales invoice\Sales Json.txt]
+[Include:sales invoice\Sales Status.txt]
+
+[Include:Purchaseinvoice\Purchase Function.txt]
+[Include:Purchaseinvoice\Purchase Json.txt]
+[Include:Purchaseinvoice\Purchase Status.txt]
+
+[Include:Payment\Payment Function.txt]
+[Include:Payment\Payment Json.txt]
+[Include:Payment\Payment Status.txt]
+
+[Include:Receipt\Receipt Function.txt]
+[Include:Receipt\Receipt Json.txt]
+[Include:Receipt\Receipt Status.txt]
+
+;[Include:New Payment\New Payment Function.txt]
+;[Include:New Payment\New Payment Json.txt]
+;[Include:New Payment\New Payment Status.txt]
+;[Include:New Payment\New Payment additional.txt]
+
+;[Include:My Payment\Function.txt]
+;[Include:My Payment\Json.txt]
+;[Include:My Payment\additional.txt]
+
+;[Include:Master\Ledger Group.txt]
+;[Include:Master\Ledger Master.txt]
+;[Include:Master\Stock Group.txt]
+;[Include:Master\Stock Item.txt]
+;[Include:Master\UOM.txt]
+
+
+[Include:Master\Json_Ledger_Group.txt]
+[Include:Master\Json_Ledger_Master.txt]
+[Include:Master\Json_Stock_Group.txt]
+[Include:Master\Json_Stock_Item.txt]
+[Include:Master\Json_UOM.txt]
+
+			
+[#Menu: Gateway of Tally]
+
+	Add 	: Key Item	: After		: @@locIndentUtilities	: "Download ERP to Tally"	: E : +
+										  Menu 	 		: VIMTallyUtilitiesSubMenu	: @@VIMEnableintegration 	
+		
+[Menu: VIMTallyUtilitiesSubMenu]
+
+	Title			: $$LocaleString:"Dowload"
+	
+		
+;	Indent  		: @@VIMDownload
+;	Key Item    	: Masters    		: M : Menu	 	: GCR_Master
+	Indent  		: @@VIMEmpty
+	Key Item    	: Transations    	: V : Menu	 	: GCR_Voucher
+
+[Menu:GCR_Master]
+	
+	Title			: $$LocaleString:"List of Master"
+		
+	Indent  		: @@VIMDownload
+	Key Item    	: Ledger Group 	: G : Call	 	: GCR_LedgerGroup
+	Indent  		: @@VIMEmpty
+	Key Item    	: Ledger    	: L : Call	 	: GCR_Ledger
+	Indent  		: @@VIMEmpty
+	Key Item    	: Stock Group  	: S : Call	 	: GCR_StockGroup
+	Indent  		: @@VIMEmpty
+	Key Item    	: Stock     	: K : Call	 	: GCR_Stock
+	Indent  		: @@VIMEmpty
+	Key Item    	: Stock UOM    	: U : Call	 	: GCR_StockUOM
+	
+[Menu:GCR_Voucher]
+	
+
+	Title			: $$LocaleString:"List of Vouchers"
+		
+	Indent  		: @@VIMDownload
+	Key Item    	: @@VIMDownloadTRANS    	: S : Call	 	: SalesInvoiceReportFunction
+	Indent  		: @@VIMEmpty
+	Key Item    	: @@VIMDownloadTRANSPur    	: P : Call	 	: PurchInvoiceReportFunction
+	Indent  		: @@VIMEmpty
+	Key Item    	: @@VIMDownloadTRANSPay    	: M : Call	 	: GCRPaymentFunction
+	Indent  		: @@VIMEmpty
+	Key Item    	: @@VIMDownloadTRANSRec    	: M : Call	 	: GCRReceiptFunction
+	
+
+

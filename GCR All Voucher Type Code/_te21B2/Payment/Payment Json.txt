@@ -1,0 +1,121 @@
+
+
+[Collection: Download_TRANS_URL_Payment]
+	
+;	Data Source  		: File JSON :"D:\Projects\Payment\Json\New Payment 06-10-25.json.json"
+
+	Data Source  		: HTTP JSON : @@VIMTRANSDownloadPaymeURL
+	
+	RemoteRequest		: HTTP_POST_Download_TRANSPayment : UTF8
+		
+	JSON Object			: Download_TRANS_Response_Payment
+		
+	Client Only			: Yes
+
+[Object: Download_TRANS_Response_Payment]
+	
+	Collection			: message		: message
+	
+[#Object: message]
+
+	Storage				: tallycode		: String
+	Storage				: tallyname		: String
+	Storage				: tallyserialno	: String
+	Storage				: Paymentguid	: String
+	Storage				: ipaddress		: String
+	Storage				: systemname	: String
+	Storage				: createduser	: String
+	Storage				: requesttype	: String
+	
+	Collection			: Paymentlist	: Paymentlist
+		
+[#Object: Paymentlist]
+
+	Storage				: invoicenumber					: String
+	Storage				: invoicedate					: String
+	Storage				: narration						: String
+	Storage				: customername					: String
+	Storage				: vchtype						: String
+	Storage				: invoicemode					: String
+	Storage				: subvalue						: String
+    Storage				: roundoffledger                : String 
+    Storage				: roundoffamount                : String 
+    Storage				: invoicevalue					: String
+    
+	Collection			: vchledgerlist	: vchledgerlist
+	
+[#Object: vchledgerlist]
+
+	Storage				: invoicenumber			: String
+	Storage				: additionalledger		: String
+	Storage				: parent				: String
+	Storage				: rateofpercentage		: String
+	Storage				: additionalledgervalue	: String
+	
+	Collection			: bankAllocation	: bankAllocation
+	
+[Object: bankAllocation]
+
+	Storage		    	: invoicenumber				: string
+	Storage		    	: transactiontype			: string
+    Storage		    	: transactionAmount			: string
+    Storage		    	: instNo					: string
+    Storage		    	: instDate					: string
+    Storage		    	: bankname					: string
+    Storage		    	: favouringNameReceivedName : string
+
+	
+[Report: HTTP_POST_Download_TRANSPayment]
+  
+	Form  				:  HTTP_POST_Download_TRANSPayment
+	
+	Plain JSON 			: No
+	
+	Export Empty Fields	: Yes
+		
+[Form: HTTP_POST_Download_TRANSPayment]
+	
+    Parts 				:  HTTP_POST_Download_TRANSPayment
+
+	JSONTag				: ""
+	
+[Part: HTTP_POST_Download_TRANSPayment]
+
+    Lines				:  HTTP_POST_Download_TRANSPayment
+				
+	Scroll				:  Vertical
+	
+[Line: HTTP_POST_Download_TRANSPayment]
+
+	Fields 				:  JSONCMPTallyCode_Download_TRANSPayment,JSONCMPTallyName_Download_TRANSPayment,+
+						   JSONCMPTallySerial_Download_TRANSPayment,JSONCMPTallyrequesttype_Download_TRANSPayment
+	
+[Field: JSONCMPTallyCode_Download_TRANSPayment]
+		
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+	
+[Field: JSONCMPTallyName_Download_TRANSPayment]
+		
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+	
+[Field: JSONCMPTallySerial_Download_TRANSPayment]
+		
+	Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+	
+[Field:  JSONCMPTallyrequesttype_Download_TRANSPayment]
+		
+	Set As 				:  "Payment"
+				
+	JSONTag				: 	"requesttype"
+
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Sales Import
+
+
+

@@ -1,0 +1,56 @@
+
+[System: UDF]
+	
+	;;;;;;;;;;;;;;;;;;;;;;;;;;;;CMP Cust;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+	VIMEnableintegration			: Logical	: 2001
+	VIMCompanyCode					: String	: 2002
+	VIMCompanyAPIKey				: String	: 2003
+	VIMCompanyAPISecret             : String	: 2004
+	
+	VIMTRANSDownloadURL             : String	: 2005
+	VIMTRANSDownloadURLStatus       : String	: 2006
+	VIMTRANSValueSalesVCHType       : String	: 2007
+	VIMTRANSValueSalesLedger		: String	: 2008
+	
+	VIMTRANSDownloadPurchURL		: String	: 2009
+	VIMTRANSDownloadPurchURLStatus  : String	: 2010
+	VIMTRANSValuePurchVCHType	    : String	: 2011
+	VIMTRANSValuePurchLedger		: String	: 2012
+	
+	VIMTRANSDownloadPaymeURL		: string	: 2013
+	VIMTRANSDownloadPaymeURLStatus	: string	: 2014
+	VIMTRANSValuePaymeVCHType		: String	: 2015
+	
+	VIMTRANSDownloadRecepURL		: string	: 2016
+	VIMTRANSDownloadRecepURLStatus  : string	: 2017
+	VIMTRANSValueReciptVCHType		: String	: 2018
+	
+[System: Formulae]
+	
+	VIMDownloadMST				: "Download Master"
+	VIMDownloadTRANS			: "Download [Sales]"
+	VIMDownloadTRANSC			: "Download Sales Return [Credit Note]"
+	VIMDownloadTRANSD			: "Download Debit Note"
+	VIMDownloadTRANSPur			: "Download [Purchase]"
+	VIMDownloadTRANSPay			: "Download Payment"	
+	VIMDownloadTRANSRec			: "Download Receipt"	
+	
+	VIMUpload					: "Upload"
+	VIMUploadMST				: "Upload Master"
+	VIMUploadTRANS				: "Upload Transactions"
+	VIMDownload					: "Download"
+	VIMEmpty					: ""
+	currentDate 				: $$LocaleString:$$SysInfo:SYSTEMDATE
+	TallyDefaultAppPath			: $$SysInfo:ApplicationPath
+	currentdate_LogFile   		: @@TallyDefaultAppPath+"\"+@@currentDate+".log"
+
+	VIMTRANSValueSalesVCHType   	: $$LocaleString:$VIMTRANSValueSalesVCHType:Company:##SVCurrentCompany
+	VIMMSTDownloadURL		 		: $$LocaleString:$VIMMSTDownloadURL:Company:##SVCurrentCompany
+	VIMMVCHDownloadURL		 		: $$LocaleString:$VIMTRANSDownloadURL:Company:##SVCurrentCompany
+	VIMTRANSDownloadURLPur	 		: $$LocaleString:$VIMTRANSDownloadPurchURL:Company:##SVCurrentCompany
+	VIMTRANSValuePaymeVCHType		: $$LocaleString:$VIMTRANSValuePaymeVCHType:Company:##SVCurrentCompany
+	VIMTRANSValueReciptVCHType		: $$LocaleString:$VIMTRANSValueReciptVCHType:Company:##SVCurrentCompany
+	VIMTRANSDownloadRecepURL		: $$LocaleString:$VIMTRANSDownloadRecepURL:Company:##SVCurrentCompany
+	VIMTRANSDownloadPaymeURL		: $$LocaleString:$VIMTRANSDownloadPaymeURL:Company:##SVCurrentCompany
+

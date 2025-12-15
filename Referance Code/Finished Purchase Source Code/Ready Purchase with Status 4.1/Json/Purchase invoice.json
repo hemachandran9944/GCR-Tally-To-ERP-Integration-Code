@@ -1,0 +1,123 @@
+{
+    "message": [
+        {
+            "tallycode": "123456",
+            "tallyname": "",
+            "tallyserialno": "123456",
+            "requesttype": "Purchase",
+            "purchaselist": [
+                {
+                    "invoicenumber": "SINV-25-00022",
+                    "invoicedate": "05-08-2025",
+                    "narration": "",
+                    "customername": "MAvi P",
+                    "vchtype": "Purchase",
+                    "invoicemode": "Invoice Voucher View",
+                    "reference": "2074/22-23",
+                    "salesledger": "Purchase",
+                    "vchclass": "Local Purchase",
+                    "deliverynoteno": "",
+                    "deliverynotedate": "",
+                    "dispatchdocno": "",
+                    "dipatchthrough": "",
+                    "destination": "",
+                    "lrrnumber": "",
+                    "lrrdate": "",
+                    "vehiclenumber": "",
+                    "ordernumber": "",
+                    "orderdate": "27-09-2022",
+                    "modeofpayment": "",
+                    "otherreference": "",
+                    "termsofdelivery": "",
+                    "buyername": "MAvi",
+                    "buyeraddress1": null,
+                    "buyeraddress2": "",
+                    "buyeraddress3": "",
+                    "buyeraddress4": "",
+                    "buyeraddress5": "",
+                    "country": "",
+                    "buyerstate": "",
+                    "placeofsupply": "",
+                    "buyergstinnumber": "",
+                    "deliveryname": null,
+                    "deliveryaddress1": null,
+                    "deliveryaddress2": "",
+                    "deliveryaddress3": " ",
+                    "deliveryaddress4": " ",
+                    "deliveryaddress5": "",
+                    "consigneestate": "",
+                    "consigneegstinnumber": "",
+                    "subvalue": 42480.0,
+                    "roundoffledger": "Rounding Off",
+                    "roundoffamount": 0,
+                    "invoicevalue": 42480.0,
+                    "irn": "",
+                    "ackno": "",
+                    "ackdate": "",
+                    "SignedInvoice": "",
+                    "SignedQRCode": "",
+                    "ewaybillno": "",
+                    "ewaybillnodate": "",
+                    "vchproductlist_pur": [
+                        {
+                            "invoicenumber": "",
+                            "product": "image 6*4",
+                            "productdescription": "image 6*4",
+                            "parent": "",
+                            "partno": "",
+                            "productgodown": null,
+                            "unit": "Nos",
+                            "Altunit": "",
+                            "productqty": 1.0,
+                            "productAltqty": 1.0,
+                            "productrate": 12000.0,
+                            "producthsn": "",
+                            "productigstpercentage": "",
+                            "productcgstpercentage": "",
+                            "productsgstpercentage": "",
+                            "taxamount": "",
+                            "taxableamount": "",
+                            "productvalue": 12000.0
+                        },
+                        {
+                            "invoicenumber": "",
+                            "product": "image 12*6",
+                            "productdescription": "image 12*6",
+                            "parent": "",
+                            "partno": "",
+                            "productgodown": null,
+                            "unit": "Nos",
+                            "Altunit": "",
+                            "productqty": 1.0,
+                            "productAltqty": 1.0,
+                            "productrate": 24000.0,
+                            "producthsn": "",
+                            "productigstpercentage": "",
+                            "productcgstpercentage": "",
+                            "productsgstpercentage": "",
+                            "taxamount": "",
+                            "taxableamount": "",
+                            "productvalue": 24000.0
+                        }
+                    ],
+                    "vchledgerlist_pur": [
+                        {
+                            "invoicenumber": "SINV-25-00022",
+                            "additionalledger": "CGST Output",
+                            "parent": "",
+                            "rateofpercentage": "",
+                            "additionalledgervalue": 3240.0
+                        },
+                        {
+                            "invoicenumber": "SINV-25-00022",
+                            "additionalledger": "SGST Output",
+                            "parent": "",
+                            "rateofpercentage": "",
+                            "additionalledgervalue": 3240.0
+                        }
+                    ]
+                }
+            ]
+        }
+]
+}

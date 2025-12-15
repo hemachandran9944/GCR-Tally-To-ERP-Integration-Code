@@ -1,0 +1,260 @@
+[Function:UpdateStatusReceipt]
+
+Parameter:Download_TRANS_invoicenumber:String
+Parameter:Download_TRANS_invoicedate:String
+
+;10:Msg Box:##Download_TRANS_invoicenumber:@@VIMTRANSDownloadRecepURLStatus
+
+200	: Walk Collection:UpdateCollection_MainRec
+;210:Msg Box:"":@@VIMTRANSDownloadURLPurStatus
+
+300	: End Walk
+
+[System: Formulae]
+	
+	VIMTRANSDownloadRecepURLStatus	: $VIMTRANSDownloadRecepURLStatus:Company:##SVCurrentCompany
+
+[Collection:UpdateCollection_MainRec]
+
+	Data Source		: HTTP JSON	: @@VIMTRANSDownloadRecepURLStatus
+	RemoteRequest	: UpdateApi_HTTPRequestResponseDataRec : UTF8
+	SQLObject		: "WebpostingResults:1"
+	Client Only		: Yes
+
+[Report:UpdateApi_HTTPRequestResponseDataRec]
+
+	Forms			: UpdateApi_HTTPRequestResponseDataRec
+
+[Form:UpdateApi_HTTPRequestResponseDataRec]
+
+	Top Parts		: UpdateApi_HTTPRequestResponseDataRec
+	JSONTag			: ""
+
+[Part:UpdateApi_HTTPRequestResponseDataRec]
+
+	Top Lines		: UpdateApi_HTTPRequestData_distributor_codeRec
+	Scrolled		: Vertical
+
+[Line:UpdateApi_HTTPRequestData_distributor_codeRec]
+
+	Left Fields		: UpdateApi_ClientTypeRec,UpdateApi__APIClientNameRec,UpdateApi_InvoiceTypeRec,+
+						UpdateApi_InvoiceValueRec
+	Explode			: UpdateApi_StatusRec
+
+
+[Field:UpdateApi_ClientTypeRec]
+	
+	Set As			: $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag			: "tallycode"
+
+[Field:UpdateApi__APIClientNameRec]
+
+	Set As 			: $Name:Company:##SVCurrentCompany
+				
+	JSONTag			: "tallyname"
+
+[Field:UpdateApi_InvoiceTypeRec]
+
+	Set As			: $$LicenseInfo:SerialNumber
+				
+	JSONTag			: "tallyserialno"
+
+[Field:UpdateApi_InvoiceValueRec]
+
+	Set As			: "Receipt Status"
+				
+	JSONTag			: "requesttype"
+
+
+[Part:UpdateApi_StatusRec]
+
+	Top Lines		: APIRESULT_STATUSLineRec
+	Repeat			: APIRESULT_STATUSLineRec:ReadVoucherUpdateFile1Rec
+	Scrolled		: Vertical
+
+[Collection:ReadVoucherUpdateFileMainRec]
+	
+	Data Source		: Variable : CommonVariableUpdateRec
+
+[Collection:ReadVoucherUpdateFile1Rec]
+
+	Source Collection	: ReadVoucherUpdateFileMainRec
+
+	By		:	VRNO				: $VRNo
+	Compute	: 	APIRESULT_Msg		: $APIRESULT_Msg
+	Compute	:	INVOICETYPES		: $INVOICETYPES
+	Compute	:	VRDATE				: $VRDATE
+	Compute	:	APIRESULT_STATUS	: $APIRESULT_STATUS	
+
+
+	Sort	: @@InvoiceNumberIncr	: $VRNO2,$INVOICETYPES2
+
+
+[Line:APIRESULT_STATUSLineRec]
+
+	Left Fields	: APIRESULT_STATUSRec,APIRESULT_MsgRec,S_INVOICETYPES2NewRec,VRDATERec,VRNOFieldRec
+	JSONTag		: "STATUSREPORTS"
+
+
+
+[Field:APIRESULT_STATUSRec]
+
+	Set As		: $APIRESULT_STATUS
+	JSONTag		: "APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgRec]
+
+	Set As		: $APIRESULT_Msg
+	JSONTag		: "APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewRec]
+
+	Set As		: $INVOICETYPES
+	JSONTag     : "INVOICETYPES"
+
+[Field:VRDATERec]
+
+	Set as		: $VRDATE
+	JSONTag		: "VRDATE"
+
+[Field:VRNOFieldRec]
+
+	Set as		: $VRNO
+	JSONTag		: "VRNO"
+
+
+
+
+
+/*
+[Function:UpdateStatusReceipt]
+
+	Parameter:Download_TRANS_invoicenumber:String
+	Parameter:Download_TRANS_invoicedate:String
+	
+	110:Msg Box:##Download_TRANS_invoicenumber:@@VIMTRANSDownloadRecepURLStatus
+	
+	200:Walk Collection:UpdateCollection_MainReceipt
+		
+	300:End Walk
+
+[System: Formulae]
+	
+	VIMTRANSDownloadRecepURLStatus	: $VIMTRANSDownloadRecepURLStatus:Company:##SVCurrentCompany
+
+[Collection:UpdateCollection_MainReceipt]
+
+	Data Source		: HTTP JSON : @@VIMTRANSDownloadRecepURLStatus
+					  
+	Remoterequest	: UpdateApi_HTTPRequestResponseDataREC : UTF8
+					  
+	SQLObject		: "WebpostingResults:1"
+	Client Only		: Yes
+
+
+[Report:UpdateApi_HTTPRequestResponseDataREC]
+
+	Forms			: UpdateApi_HTTPRequestResponseDataREC
+
+
+[Form:UpdateApi_HTTPRequestResponseDataREC]
+
+	Top Parts		: UpdateApi_StatusREC
+	JSONTag			: ""
+
+[Part:UpdateApi_HTTPRequestResponseDataREC]
+
+	Top Lines		: UpdateApi_HTTPRequestData_distributor_codeREC
+	Scrolled		: Vertical
+
+[Line:UpdateApi_HTTPRequestData_distributor_codeREC]
+
+	Left Fields		: UpdateApi_ClientTypeREC,UpdateApi__APIClientNameREC,UpdateApi_InvoiceTypeREC,+
+			UpdateApi_InvoiceValueREC
+	Explode			: UpdateApi_StatusREC
+
+[Field:UpdateApi_ClientTypeREC]
+	
+	Set As 				:  $VIMCompanyCode:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallycode"
+
+[Field:UpdateApi__APIClientNameREC]
+
+	Set As 				:  $Name:Company:##SVCurrentCompany
+				
+	JSONTag				: 	"tallyname"
+
+[Field:UpdateApi_InvoiceTypeREC]
+
+	Set As 				:  $$LicenseInfo:SerialNumber
+				
+	JSONTag				: 	"tallyserialno"
+
+[Field:UpdateApi_InvoiceValueREC]
+
+	Set As 				:  "Receipt Status"
+				
+	JSONTag				: 	"requesttype"
+
+[Part:UpdateApi_StatusREC]
+
+	Lines			: APIRESULT_STATUSLineREC
+	Repeat			: APIRESULT_STATUSLineREC:ReadVoucherUpdateFile1REC
+	Scrolled		: Vertical
+
+
+[Collection:ReadVoucherUpdateFileMainREC]
+	
+	Data Source:Variable : CommonVariableUpdateReceipt
+
+[Collection:ReadVoucherUpdateFile1REC]
+
+
+	Source Collection	: ReadVoucherUpdateFileMainREC
+	
+	
+	By		:	VRNO				:$VRNo
+	Compute	: 	APIRESULT_Msg		:$APIRESULT_Msg
+	Compute	:	INVOICETYPES		:$INVOICETYPES
+	Compute	:	VRDATE				:$VRDATE
+	Compute	:	APIRESULT_STATUS	:$APIRESULT_STATUS	
+	
+	
+	Sort:@@InvoiceNumberIncr : $VRNo2,$INVOICETYPES2
+
+
+[Line:APIRESULT_STATUSLineREC]
+
+	Left Fields	: APIRESULT_STATUSREC,APIRESULT_MsgREC,S_INVOICETYPES2NewREC,VRDATEREC,VRNOFieldREC
+	JSONTag		: "STATUSREPORTS"
+
+
+[Field:APIRESULT_STATUSREC]
+
+	Set As	: $APIRESULT_STATUS
+	JSONTag : "APIRESULT_STATUS"
+
+[Field:APIRESULT_MsgREC]
+
+	Set As	: $APIRESULT_Msg
+	JSONTag	: "APIRESULT_Msg"
+
+[Field:S_INVOICETYPES2NewREC]
+
+	Set As	: $INVOICETYPES
+	JSONTag	: "INVOICETYPES"
+
+[Field:VRDATEREC]
+
+	Set as	: $VRDATE
+	JSONTag	: "VRDATE"
+
+[Field:VRNOFieldREC]
+
+	Set as	: $VRNO
+	JSONTag	: "VRNO"
+
+
+
